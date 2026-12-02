@@ -50,17 +50,17 @@ name = "avro"
 extra-args = ["-I", "$PREFIX/lib/mojo"]
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 # Raw DEFLATE for the `deflate` block codec. Lived in this repo until
 # 0.4.0; parquet.mojo and iceberg.mojo wanted it without wanting Avro.
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "c0231d0089c45ba7b68cea8753278d95ba5130fe" }
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "1a3b3e94af8a6097c49368a33e846283d755832e" }
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "c0231d0089c45ba7b68cea8753278d95ba5130fe" }
+mojo-compiler = "==1.3.0.dev2026120205"
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "1a3b3e94af8a6097c49368a33e846283d755832e" }
 
 # ── optional codecs ─────────────────────────────────────────────────────────
 # The sibling tins come in as pixi *git source* dependencies, not path
@@ -75,8 +75,8 @@ deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "c0231
 # `-I ../snappy.mojo/src -I ../zstd.mojo/src` instead. CI checks the two repos
 # out next to this one.
 [feature.codecs.dependencies]
-snappy-mojo = { git = "https://github.com/magmalake/snappy.mojo", rev = "58f36f0e9d034be71806ed04ea0c09282bc9e72d" }
-zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "09ad0248af6713406ccdbf843301b47733fa55f3" }
+snappy-mojo = { git = "https://github.com/magmalake/snappy.mojo", rev = "e9a28050e014c7e29bf26cca59a0d129c92dfff2" }
+zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "2c978c8de9bbfa1975d7d6c0c370ae3adb4ba008" }
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
@@ -84,8 +84,8 @@ zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "09ad0248af6
 # path. The package is built with the same pinned nightly as this workspace;
 # a precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "c0231d0089c45ba7b68cea8753278d95ba5130fe" }
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "cc6abec63645def673320f193c55cc485b3b21dd" }
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "1a3b3e94af8a6097c49368a33e846283d755832e" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "d6fdce05c4877c007a2f3aa9b03026d8e6b066e6" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_avro.mojo -o build/bench-avro && ./build/bench-avro"
@@ -103,8 +103,8 @@ bench = ["bench"]
 # version that built it, so the pin is exact here and in [package] above, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "d52d43d575bb3d82e3cce43ce93bf4e4d6d89923" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "1eb32b9d4ccf9c730007197a970353c0d3661c70" }
