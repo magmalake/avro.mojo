@@ -1525,7 +1525,7 @@ struct RecordCursor[C: CodecSet = DefaultCodecs](Movable):
 
     def get_bytes(
         self, slot: Int, k: Int = 0
-    ) raises -> Span[UInt8, origin_of(self.reader.block)]:
+    ) raises -> Span[UInt8, origin_of(self.reader.block[0])]:
         """A view of the block buffer — valid until the next `next()`."""
         if k >= self.counts[slot]:
             return Span(self.reader.block)[0:0]
@@ -1546,7 +1546,7 @@ struct RecordCursor[C: CodecSet = DefaultCodecs](Movable):
 
     def get_str(
         self, slot: Int, k: Int = 0
-    ) raises -> StringSpan[origin_of(self.reader.block)]:
+    ) raises -> StringSpan[origin_of(self.reader.block[0])]:
         """The field as text, without copying. Same lifetime as `get_bytes`."""
         return StringSpan(unsafe_from_utf8=self.get_bytes(slot, k))
 
