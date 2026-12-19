@@ -497,7 +497,7 @@ A hit costs a hash and a memcmp over the schema bytes and a refcount bump.
 ## Test
 
 ```sh
-pixi run test                     # core: Mojo 1.3.0.dev2026120205
+pixi run test                     # core: Mojo 1.3.0
 pixi run test-cursor              # the schema-compiled reader
 pixi run -e codecs test-codecs    # + snappy / zstandard
 pixi run bench
@@ -505,7 +505,7 @@ pixi run bench-fastavro           # the same files, read by fastavro (needs uv)
 pixi run -e codecs crosscheck     # our files, read by fastavro (needs uv)
 ```
 
-The core, cursor and codec suites all run on the pinned Mojo nightly, on
+The core, cursor and codec suites all run on the pinned Mojo release, on
 `osx-arm64` and `linux-64`.
 
 The cursor suite's oracle is the `Value` path: both readers decode the same
