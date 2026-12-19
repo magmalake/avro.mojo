@@ -9,6 +9,12 @@ Releases before 0.4.0 predate this file; their contents are in the commit log.
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-19
+
+### Changed
+
+- Pins deflate-mojo 0.3.4, lint-mojo 0.2.4, snappy-mojo 0.2.4, zstd-mojo 0.4.3.
+
 ## [0.5.3] - 2026-12-02
 
 ### Changed
