@@ -37,11 +37,14 @@ name = "avro-mojo"
 version = "0.5.4"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = "0.*" }
+backend = { name = "pixi-build-mojo", version = "0.3.*" }
 
 [package.build.config.pkg]
 path = "src/avro"
 name = "avro"
+# pixi-build-mojo 0.3 ships a library as source by default; keep the
+# precompiled package (.mojoc) that consumers have always installed.
+format = "precompiled"
 # deflate-mojo arrives as a .mojopkg in the host prefix, and pixi-build-mojo
 # does not put host dependencies on the Mojo import path by itself. Without
 # this the package build fails with "unable to locate module 'deflate'" —
