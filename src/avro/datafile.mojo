@@ -309,7 +309,7 @@ struct DataFileReader[C: CodecSet = DefaultCodecs](Copyable, Movable):
 def random_sync_marker() -> List[UInt8]:
     var out = List[UInt8](capacity=SYNC_SIZE)
     for _k in range(2):
-        var r = random_ui64(0, UInt64.MAX)
+        var r = random_ui64(0, UInt64.max)
         for b in range(8):
             out.append(UInt8((r >> UInt64(8 * b)) & 0xFF))
     return out^
