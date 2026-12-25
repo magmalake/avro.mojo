@@ -2,7 +2,7 @@
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "avro.mojo"
-version = "0.5.5"
+version = "0.5.6"
 description = "Pure-Mojo Apache Avro — schemas, binary encoding, Object Container Files, and the codecs Apache Iceberg needs."
 preview = ["pixi-build"]
 platforms = ["osx-arm64", "linux-64"]
@@ -34,7 +34,7 @@ lint = { cmd = "mojolint --lsp -I src -I tests -I ../deflate.mojo/src -I ../snap
 # Conda package name is avro-mojo; the Mojo import stays `from avro import …`.
 [package]
 name = "avro-mojo"
-version = "0.5.5"
+version = "0.5.6"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
@@ -56,14 +56,14 @@ extra-args = ["-I", "$PREFIX/lib/mojo"]
 mojo-compiler = "==1.3.0"
 # Raw DEFLATE for the `deflate` block codec. Lived in this repo until
 # 0.4.0; parquet.mojo and iceberg.mojo wanted it without wanting Avro.
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "74aeba718417fcb75e621cdc3b9108a3c626d077" }
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "5a79334d549ccfabadcee78a83d3092d210ce0f1" }
 
 [package.build-dependencies]
 mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
 mojo-compiler = "==1.3.0"
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "74aeba718417fcb75e621cdc3b9108a3c626d077" }
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "5a79334d549ccfabadcee78a83d3092d210ce0f1" }
 
 # ── optional codecs ─────────────────────────────────────────────────────────
 # The sibling tins come in as pixi *git source* dependencies, not path
@@ -79,7 +79,7 @@ deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "74aeb
 # out next to this one.
 [feature.codecs.dependencies]
 snappy-mojo = { git = "https://github.com/magmalake/snappy.mojo", rev = "861a8ae0a136eb8300fc35eab671826b65bb22a4" }
-zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "704a0f866e2adba20c981bfd419b4fbf9d1b4c68" }
+zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "09214588c2df12562cef99ee1a93c01bbf92ed12" }
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
@@ -87,7 +87,7 @@ zstd-mojo = { git = "https://github.com/magmalake/zstd.mojo", rev = "704a0f866e2
 # path. The package is built with the same pinned release as this workspace;
 # a precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "74aeba718417fcb75e621cdc3b9108a3c626d077" }
+deflate-mojo = { git = "https://github.com/magmalake/deflate.mojo", rev = "5a79334d549ccfabadcee78a83d3092d210ce0f1" }
 bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "8f8e7a2c4cfdb898e2ff6cb433dcd1b2abe733ee" }
 
 [feature.bench.tasks]
