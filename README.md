@@ -47,7 +47,16 @@ pixi shelf add avro-mojo
 
 Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
 
-That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**. magmalake tins are not published to a conda channel, so `pixi add avro-mojo` will not find them.
+That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**.
+
+From 0.5.6 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `avro`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.5.6):
+
+```sh
+pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
+pixi add "https://forge.mojolang.org::avro"
+```
+
+Keep the `https://forge.mojolang.org::` part: conda-forge has a different package under the same name, and plain `pixi add avro` can install that instead.
 
 ## Why
 
