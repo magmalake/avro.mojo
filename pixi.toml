@@ -35,6 +35,11 @@ lint = { cmd = "mojolint --lsp -I src -I tests -I ../deflate.mojo/src -I ../snap
 [package]
 name = "avro-mojo"
 version = "0.5.6"
+description = "Pure-Mojo Apache Avro — schemas, binary encoding, Object Container Files, and the codecs Apache Iceberg needs."
+homepage = "https://magmalake.dev"
+repository = "https://github.com/magmalake/avro.mojo"
+license = "Apache-2.0"
+license-file = "LICENSE"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
